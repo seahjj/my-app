@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* Pretendard 폰트 (CDN) */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --font-pretendard: 'Pretendard', sans-serif;
+  --font-gothic-a1: 'Gothic A1', sans-serif;
+  --layout-grid-columns: repeat(4, minmax(220px, 1fr));
+  --layout-column-gap: clamp(1.5rem, 4vw, 6rem);
+  --layout-row-gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 800px) {
+  :root {
+    --layout-grid-columns: repeat(3, minmax(220px, 1fr));
+    --layout-column-gap: clamp(1.25rem, 5vw, 4rem);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --layout-grid-columns: 1fr;
+    --layout-column-gap: 1.5rem;
+    --layout-row-gap: 3rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --layout-grid-columns: repeat(4, minmax(400px, 1fr));
+  }
+}
+/* 
+  NOTE: 
+  The original "@theme" at-rule is not a standard CSS feature and will cause an "unknown at rule @theme" error.
+  If you were trying to define custom properties (variables), simply define them in :root or a custom selector instead.
+  The contents are already effectively set in :root above.
+
+  If you intended to scope the variables differently, use a more standard selector.
+
+  Below is a commented-out preservation of your code for reference. 
+  (Delete or update as appropriate.)
+
+  @theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-kr: var(--font-gothic-a1);
+    --font-en: var(--font-pretendard);
+  }
+*/
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-gothic-a1), var(--font-pretendard), sans-serif;
+  font-size: 10pt;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: var(--layout-grid-columns);
+  column-gap: var(--layout-column-gap);
+  row-gap: var(--layout-row-gap);
+}
+
+.layout-grid--nav {
+  row-gap: 0;
+}
+
+.info-grid {
+  row-gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 640px) {
+  .info-grid {
+    row-gap: clamp(3rem, 5vw, 4.5rem);
+  }
+}
+
+.project-grid {
+  row-gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
